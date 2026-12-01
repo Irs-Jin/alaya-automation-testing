@@ -414,6 +414,7 @@ class StockTakePage {
     const okButton = f.locator('#ctl00_MainContent_StockTakeDetail_pcStockAdjReason_ASPxFormLayout2_ASPxButton3_CD');
     await okButton.click();
     await this.page.waitForTimeout(1500);
+    await assertNoErrorDialog(this.page, postButtonName.replace(/ \[.*$/, '') + ' (with discrepancy)');
   }
 
   /** New -> Warehouse -> Description -> Reference No -> one item line. Stops before any save action. Does NOT fill Physical Qty — call fillPhysicalQty() separately when the scenario needs to Post. */
