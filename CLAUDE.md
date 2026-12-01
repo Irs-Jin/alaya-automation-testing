@@ -109,6 +109,19 @@ Don't invent a new shape.
   would fail identically on the retry too, under the same load — a real bug
   survives a retry; a load-related timeout doesn't).
 
+## Post / Post & New must check for the "Error Encountered" dialog
+
+A click followed only by `waitForTimeout` proves nothing: the app can show an "Error Encountered"
+modal (e.g. "Report Format not found.") while the test stays green. Found 2026-12-01 on Cash Book
+Payment Post & New (UAT and beta). Rule for every new page object:
+- `clickPost()` and `clickPostAndNew()` end with
+  `await assertNoErrorDialog(this.page, 'Post');` (`const { assertNoErrorDialog } = require('../errorDialog');`)
+  right after the click, before any wait for the form to reset. 30 existing page objects already do this.
+- Never wrap it in `.catch(() => {})`, and don't edit `framework/errorDialog.js` to make a test pass.
+  It already ignores the hidden/fading copy of the popup the app keeps in the DOM.
+- If a test fails with "Error Encountered dialog after ...", it is a real product bug: read the
+  failure screenshot, report the dialog text, don't remove the check.
+
 ## Safety — non-negotiable
 
 This repo has a real incident history: a loosely-scoped delete-confirmation

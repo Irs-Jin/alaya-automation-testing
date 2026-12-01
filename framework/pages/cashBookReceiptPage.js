@@ -1,5 +1,6 @@
 const { heal } = require('../selfHealingLocator');
 const { findFrame } = require('../frameHelper');
+const { assertNoErrorDialog } = require('../errorDialog');
 
 /**
  * Page object for General Ledger (transactional module, #sub2) > Cash Book
@@ -317,6 +318,7 @@ class CashBookReceiptPage {
     const { postAndNewButton } = await this.fields();
     await postAndNewButton.click();
     await this.page.waitForTimeout(1500);
+    await assertNoErrorDialog(this.page, 'Post & New');
   }
 
   /**

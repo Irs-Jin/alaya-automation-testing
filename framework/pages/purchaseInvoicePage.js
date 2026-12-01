@@ -1,5 +1,6 @@
 const { heal } = require('../selfHealingLocator');
 const { findFrame } = require('../frameHelper');
+const { assertNoErrorDialog } = require('../errorDialog');
 
 /**
  * Page object for Purchase > Purchase Invoice.
@@ -290,6 +291,7 @@ class PurchaseInvoicePage {
       timeout: 5000,
     });
     await locator.click();
+    await assertNoErrorDialog(this.page, 'Post & New');
     const vendorField = this.formFrame.locator('[id$="cbVendor_cbVendor_I" i]');
     await vendorField.first().waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
     await this.page.waitForFunction(

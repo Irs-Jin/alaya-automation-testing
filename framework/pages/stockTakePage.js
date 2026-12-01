@@ -1,5 +1,6 @@
 const { heal } = require('../selfHealingLocator');
 const { findFrame } = require('../frameHelper');
+const { assertNoErrorDialog } = require('../errorDialog');
 
 /**
  * Page object for Inventory (transactional module) > Stock Take.
@@ -413,6 +414,7 @@ class StockTakePage {
     const okButton = f.locator('#ctl00_MainContent_StockTakeDetail_pcStockAdjReason_ASPxFormLayout2_ASPxButton3_CD');
     await okButton.click();
     await this.page.waitForTimeout(1500);
+    await assertNoErrorDialog(this.page, postButtonName.replace(/ \[.*$/, '') + ' (with discrepancy)');
   }
 
   /** New -> Warehouse -> Description -> Reference No -> one item line. Stops before any save action. Does NOT fill Physical Qty — call fillPhysicalQty() separately when the scenario needs to Post. */
@@ -443,6 +445,7 @@ class StockTakePage {
     const postAndNewButton = this.formFrame.getByRole('listitem', { name: 'Post & New [Alt + Ctrl + P]' });
     await postAndNewButton.click();
     await this.page.waitForTimeout(1000);
+    await assertNoErrorDialog(this.page, 'Post & New');
   }
 
   /**

@@ -1,5 +1,6 @@
 const { heal } = require('../selfHealingLocator');
 const { findFrame } = require('../frameHelper');
+const { assertNoErrorDialog } = require('../errorDialog');
 
 /**
  * Page object for Account Receivable (transactional module) > A/R Payment
@@ -230,6 +231,7 @@ class ArPaymentRefundPage {
     const postAndNewButton = this.formFrame.getByRole('listitem', { name: 'Post & New [Alt + Ctrl + P]' });
     await postAndNewButton.click();
     await this._confirmKnockOffMessageIfPresent();
+    await assertNoErrorDialog(this.page, 'Post & New');
   }
 
   /**

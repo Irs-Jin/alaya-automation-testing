@@ -1,5 +1,6 @@
 const { heal } = require('../selfHealingLocator');
 const { findFrame } = require('../frameHelper');
+const { assertNoErrorDialog } = require('../errorDialog');
 
 /**
  * Page object for Inventory > Close Stock Transfer Request.
@@ -273,6 +274,7 @@ class CloseStockTransferRequestPage {
     const postAndNewButton = this.formFrame.getByRole('listitem', { name: 'Post & New [Alt + Ctrl + P]' });
     await postAndNewButton.click();
     await this.page.waitForTimeout(1000);
+    await assertNoErrorDialog(this.page, 'Post & New');
   }
 
   /**
