@@ -1,5 +1,6 @@
 const { heal } = require('../selfHealingLocator');
 const { findFrame } = require('../frameHelper');
+const { assertNoErrorDialog } = require('../errorDialog');
 
 /**
  * Page object for Account Payable (transactional module) > A/P Invoice.
@@ -266,6 +267,7 @@ class ApInvoicePage {
     const postAndNewButton = this.formFrame.getByRole('listitem', { name: 'Post & New [Alt + Ctrl + P]' });
     await postAndNewButton.click();
     await this._declineKnockOffIfPresent();
+    await assertNoErrorDialog(this.page, 'Post & New');
   }
 
   /** Same defensive dismiss as A/R Invoice's dismissErrorIfPresent() — second line of defense if Amount didn't truly commit. */

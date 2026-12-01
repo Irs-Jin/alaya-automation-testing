@@ -1,5 +1,6 @@
 const { heal } = require('../selfHealingLocator');
 const { findFrame } = require('../frameHelper');
+const { assertNoErrorDialog } = require('../errorDialog');
 
 /**
  * Page object for Purchase > Cash Purchase.
@@ -369,6 +370,7 @@ class CashPurchasePage {
       timeout: 5000,
     });
     await locator.click();
+    await assertNoErrorDialog(this.page, 'Post & New');
     await this.page.waitForTimeout(1500);
     await this.completeMultiPayment(paymentMode);
     const vendorField = this.formFrame.locator('[id$="cbVendor_cbVendor_I" i]');

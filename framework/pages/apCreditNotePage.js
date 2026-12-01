@@ -1,5 +1,6 @@
 const { heal } = require('../selfHealingLocator');
 const { findFrame } = require('../frameHelper');
+const { assertNoErrorDialog } = require('../errorDialog');
 
 /**
  * Page object for Account Payable (transactional module) > A/P Credit Note.
@@ -267,6 +268,7 @@ class ApCreditNotePage {
     const postAndNewButton = this.formFrame.getByRole('listitem', { name: 'Post & New [Alt + Ctrl + P]' });
     await postAndNewButton.click();
     await this._confirmUnappliedAmountIfPresent();
+    await assertNoErrorDialog(this.page, 'Post & New');
   }
 
   /** Same report-tab-switch pattern already confirmed across every module in this app — best-effort, no-op if there's nothing to switch. */
